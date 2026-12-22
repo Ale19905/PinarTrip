@@ -24,11 +24,13 @@ class Welcome extends StatelessWidget {
     required this.icon,
     required this.status,
     required this.retry,
+    this.body,
   });
   final String role;
   final IconData icon;
   final String status;
   final VoidCallback? retry;
+  final Widget? body;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +56,12 @@ class Welcome extends StatelessWidget {
                     color: theme.colorScheme.secondary,
                   ),
                 ),
-                const SizedBox(height: 32),
+                if (body != null)
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 440),
+                    child: body,
+                  ),
+                const SizedBox(height: 24),
                 const Text('Pinar del Río · Prototipo local'),
                 const SizedBox(height: 12),
                 Semantics(

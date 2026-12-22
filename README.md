@@ -1,6 +1,6 @@
 # PinarTrip
 
-Prototipo local para Pinar del Río. La fase 0 muestra el inicio de pasajero, conductor y administración y permite comprobar la conexión a Supabase. Consulta el [estado y las validaciones](docs/16-development-status.md) antes de continuar.
+Prototipo local para Pinar del Río. La fase 1 incorpora cuentas, vehículos y administración local con Supabase Auth. Consulta el [estado y las validaciones](docs/16-development-status.md) antes de continuar.
 
 ## Preparación local
 
@@ -19,21 +19,29 @@ if (!(Test-Path apps/admin/.env.local)) { Copy-Item apps/admin/.env.example apps
 
 ## Backend
 
-Con Docker activo y acceso entrante externo bloqueado, ejecuta desde la raíz. La primera ejecución descarga las imágenes y aplica la migración PostGIS en una base nueva.
+Con Docker activo, ejecuta desde la raíz. En una base nueva se aplican migraciones y seed.
 
-En este equipo Docker Desktop publicó los puertos TCP 54321–54324 y 54327 en todas las interfaces. Antes de arrancar, comprueba que el firewall bloquea conexiones entrantes externas a esos puertos o desconecta el equipo de la red si ya tienes las imágenes. El teléfono puede acceder por USB sin abrir puertos en la red local.
+En este equipo Docker Desktop publicó los puertos TCP 54321–54324 y 54327 en todas las interfaces. El desarrollador acepta temporalmente la exposición en la red local para datos ficticios. No expongas la demo a Internet. Queda pendiente revisar el aislamiento antes de usar datos reales o desplegar. El teléfono puede acceder por USB sin abrir puertos en la red local.
 
 En Windows, los comandos `backend:*` buscan también Docker Desktop en `%LOCALAPPDATA%\Programs\DockerDesktop\resources\bin`. El ajuste solo afecta al proceso local. Si necesitas ejecutar `docker` directamente en PowerShell y no lo encuentra, usa `$env:Path += ";$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin"` en esa terminal.
 
 ```powershell
 npm.cmd run backend:start
-# Espera a que el arranque termine correctamente antes de probar.
+# En una base de fase 0, aplica solo las migraciones pendientes y el seed.
+node scripts/supabase.mjs migration up --local
+node scripts/demo-seed.mjs
 npm.cmd run backend:test
 ```
 
 Si aparece `ECONNREFUSED 127.0.0.1:54322`, revisa primero el resultado de `backend:start`. Ese puerto corresponde al PostgreSQL del contenedor. No necesitas cambiar el puerto de un PostgreSQL instalado en Windows.
 
 Copia únicamente la clave **Publishable** local (`sb_publishable_…`) que muestra la CLI a `SUPABASE_PUBLISHABLE_KEY` en `.env` y `VITE_SUPABASE_PUBLISHABLE_KEY` en `apps/admin/.env.local`. Nunca uses claves secretas o de servicio. Reinicia los clientes al cambiar la configuración. Para detener el backend usa `npm.cmd run backend:stop`.
+
+## Cuentas locales de la fase 1
+
+Contraseña ficticia común `PinarDemo!26`. Pasajeros `50000001` y `50000002`. Conductores `50000003` (aprobado), `50000004` (pendiente) y `50000005` (suspendido). Administración `admin@example.com`. El seed conserva cambios posteriores. Usa exclusivamente datos ficticios. Los teléfonos se convierten en correos sintéticos sin verificación por SMS.
+
+Tras configurar la clave local, `node scripts/test-auth.mjs` prueba Auth y PostgREST. Cada ejecución registra dos cuentas ficticias adicionales que se conservan. Consulta la [guía de comprobación](docs/16-development-status.md).
 
 ## Clientes
 
@@ -43,7 +51,9 @@ Copia únicamente la clave **Publishable** local (`sb_publishable_…`) que mues
 npm.cmd run android:usb
 ```
 
-Si la app estaba abierta, pulsa **Comprobar conexión** tras recuperar el reenvío. Si cambiaste el archivo `.env` o ejecutaste solo `flutter run`, detén la app y vuelve a iniciarla con el comando completo de abajo. Las variables se incorporan al compilar.
+Con Supabase activo y el reenvío USB verificado, abre la app instalada desde su icono. Puedes repetir las pruebas sin ejecutar `flutter run` mientras la versión instalada esté al día. **Comprobar conexión** verifica el servidor y **Actualizar datos** vuelve a consultar el perfil. El panel web solo hace falta para las acciones administrativas.
+
+Para instalar cambios de código o de `.env`, ejecuta el comando completo de abajo en cada app afectada. Los cambios aplicados únicamente con recarga o reinicio en caliente se pierden al cerrar el proceso.
 
 Cada comando parte de la raíz en una terminal independiente. Si hay varios destinos añade `-d ID` a `flutter run` según `flutter devices`. El emulador usa `http://10.0.2.2:54321` sin reenvío USB. El HTTP local se habilita solo en debug.
 

@@ -6,6 +6,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  pinartrip_data:
+    path: ../pinartrip_data
 dev_dependencies:
   flutter_test:
     sdk: flutter

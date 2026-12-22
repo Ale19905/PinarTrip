@@ -19,6 +19,24 @@
   --primary-foreground: white;
   --accent: #2563eb;
 }
+.accounts {
+  @apply grid gap-4;
+  color-scheme: light dark;
+}
+.accounts form, .accounts article {
+  @apply grid gap-3 border-t border-border py-5;
+}
+.accounts h2 { @apply text-xl font-semibold; }
+.accounts input:not([type=checkbox]) {
+  @apply mt-1 block w-full rounded-lg border border-border bg-background p-3;
+}
+.accounts button {
+  @apply min-h-11 cursor-pointer rounded-lg border border-primary px-3 font-semibold text-primary hover:opacity-80 disabled:opacity-50;
+}
+.accounts button[aria-pressed=true], .accounts form button {
+  @apply bg-primary text-primary-foreground;
+}
+.accounts [role=status] { @apply min-h-7 pt-2 text-accent; }
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #101e1a;

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Card } from '@/components/ui/card'
+import { Administration } from './Administration'
 import { checkBackend } from './health'
 
 export function Home() {
@@ -14,13 +15,14 @@ export function Home() {
 
   return (
     <main className="grid min-h-dvh place-items-center bg-background p-5 text-foreground">
-      <div className="w-full max-w-lg">
+      <div className="w-full max-w-3xl">
         <p className="mb-8 text-3xl font-bold tracking-tight text-primary">PinarTrip</p>
         <Card className="sm:p-10">
           <div>
             <p className="text-sm font-semibold text-accent">Pinar del Río · Prototipo local</p>
             <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-4xl">Administración</h1>
           </div>
+          <Administration />
           <div className="border-t border-border pt-5">
             <h2 className="font-semibold">Servidor local</h2>
             <p role="status">{status}</p>
