@@ -1,0 +1,14 @@
+# Aplicación conductor — Flutter
+
+## Pantallas y reglas
+1. Registro: nombre, teléfono, foto personal obligatoria, CI, licencia de conducción, autorización de transporte según categoría, documentación y fotos del vehículo. Matrícula, marca, modelo, color cuando corresponda, capacidad. Estado pendiente/aprobado/rechazado/suspendido. Demo usa documentos ficticios y usuarios aprobados. En producción, modificaciones sensibles requieren revisión; vencimientos P1. Se permite vehículo ajeno autorizado.
+2. Inicio: selección de vehículo activo, método(s) de pago, saldo disponible y reservado, radio propio limitado por configuración y switch disponible/no disponible. Si ubicación o saldo inválidos, mostrar motivo de inelegibilidad. Rechazar solicitudes no penaliza. No compartir GPS cuando offline.
+3. Solicitudes cercanas: origen aproximado, zona destino, distancia de recogida, recorrido estimado, precio propuesto, comisión e ingreso antes de gastos; capacidad y forma de pago. Aceptar precio o contraofertar dentro de límites. Una oferta vigente por solicitud, modificable/retirable; varias solicitudes simultáneas. Al asignarse una, las demás se invalidan.
+4. En camino: comienza automáticamente cuando el pasajero elige. Mostrar ruta hacia origen, contacto, precio, acción llegué y cancelar con motivo. No exigir confirmación adicional. Verificar distancia a origen con tolerancia configurable; propuesta técnica demo 100 m y excepción administrativa auditada. No falsear GPS real.
+5. En origen: iniciar espera, notificar pasajero, validar PIN en servidor con límites de intentos; registrar ausencia tras espera configurada. No permitir iniciar con PIN incorrecto.
+6. En curso: navegación por adaptador, registrar ruta con frecuencia moderada, finalizar o finalizar anticipadamente con motivo. Método de pago registrado por declaración del conductor, sin verificar transferencias reales. La comisión se consolida al finalizar aunque el pasajero no responda; disputas se tratan separadamente.
+7. Finanzas: saldo disponible/reservado, movimientos, comisión por viaje, historial e ingresos antes de gastos, recarga de prueba (admin la aprueba), estados de cuenta y comprobantes (P1). Sin retiro ni saldo negativo automático; reglas de devoluciones pendientes.
+8. Perfil: vehículos, documentación, calificación de pasajeros, soporte/reclamos. Sin botón SOS.
+
+## GPS y segundo plano
+En modo disponible y durante viaje, actualizar ubicación bajo permisos necesarios y políticas Android. Detener al quedar offline sin viaje activo. No mostrar rastreo como vivo si es obsoleto. Notificaciones en segundo plano son objetivo de MVP; demo foreground vía realtime y adaptador de notificación local. Pruebas físicas requeridas antes de afirmar funcionamiento con app cerrada. Modo simulación de recorrido solo en entorno demo, siempre visible.

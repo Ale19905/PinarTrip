@@ -1,0 +1,1 @@
+-- Fase 0. Sin datos de negocio ni cuentas.

@@ -1,0 +1,15 @@
+.sandbox-git-init/
+.env*
+!.env.example
+*.jks
+*.keystore
+key.properties
+node_modules/
+dist/
+.dart_tool/
+build/
+coverage/
+.idea/
+*.iml
+supabase/.temp/
+supabase/.branches/

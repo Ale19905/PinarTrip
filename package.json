@@ -1,0 +1,17 @@
+{
+  "name": "pinartrip",
+  "private": true,
+  "workspaces": [
+    "apps/admin"
+  ],
+  "devDependencies": {
+    "supabase": "^2"
+  },
+  "scripts": {
+    "check:flutter": "node scripts/check-flutter.mjs",
+    "android:usb": "node scripts/android-usb.mjs",
+    "backend:start": "node scripts/supabase.mjs start",
+    "backend:stop": "node scripts/supabase.mjs stop",
+    "backend:test": "node scripts/supabase.mjs test db"
+  }
+}
